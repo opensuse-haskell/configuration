@@ -197,7 +197,7 @@ package-set:
   - edit-distance-0.2.2.1
   - email-validate-2.3.2.21
   - emojis-0.1.6
-  - encoding-0.10.3
+  - encoding-0.10.4
   - entropy-0.4.1.11
   - erf-2.0.0.0
   - extensible-exceptions-0.1.1.4
