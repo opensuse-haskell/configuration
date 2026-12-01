@@ -784,10 +784,12 @@ pkg-config-dependencies:
   - alsa-lib
   - botan3
   - cairo
+  - file
   - glib
   - icu
   - libyaml
   - lua5_4
   - pango
   - sqlite
+  - xxhash
   - zlib
