@@ -55,6 +55,6 @@ else
 fi
 if [ -z "${success:-}" ]; then
     git checkout -- conf/
-    parallel 'if [ -d {}/.osc ]; then cd {} && osc --quiet revert * && osc --quiet clean *' ::: _build/* || true
+    parallel 'if [ -d {}/.osc ]; then cd {} && osc --quiet revert * && osc --quiet clean *; fi' ::: _build/* || echo >&2 "*** $0: failed to clean up the osc checkouts"
     error_exit "${what:-something went really wrong}"
 fi
