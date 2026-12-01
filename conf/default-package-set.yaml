@@ -499,6 +499,7 @@ allow-newer:
   - ghc-hs-meta: [base, ghc-boot, ghc, template-haskell]
   - git-lfs: [containers]
   - glib: [containers, Cabal]
+  - pandoc: [tls]
   - pango: [containers, glib, Cabal]
   - persistent: [template-haskell]
   - serialise: [base, containers, time]

@@ -1,0 +1,12 @@
+Index: ghc-pandoc.spec
+===================================================================
+--- ghc-pandoc.spec	(revision 1)
++++ ghc-pandoc.spec	(working copy)
+@@ -263,6 +263,7 @@
+ 
+ %prep
+ %autosetup -p1 -n %pkg_name-%{version}
++cabal-tweak-dep-ver tls '< 2.6' '< 2.7'
+ 
+ %build
+ %define cabal_configure_options -fembed_data_files -fhttp
