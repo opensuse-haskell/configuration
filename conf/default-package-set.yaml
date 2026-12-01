@@ -775,9 +775,13 @@ forced-executables:
   - yi
 
 pkg-config-dependencies:
-  - libyaml
-  - sqlite
-  - icu
-  - pango
+  - alsa-lib
+  - botan3
   - cairo
   - glib
+  - icu
+  - libyaml
+  - lua5_4
+  - pango
+  - sqlite
+  - zlib
