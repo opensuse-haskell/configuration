@@ -684,6 +684,10 @@ flags:
   - zip-archive: -executable
   - zlib: -bundled-c-zlib +non-blocking-ffi +pkg-config
 
+# Build and run the test suites of these packages.
+enable-tests:
+  - ShellCheck
+
 forced-executables:
   - Agda
   - BNFC

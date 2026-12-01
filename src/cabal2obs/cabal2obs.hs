@@ -40,7 +40,7 @@ main = do
                , shakeProgress = progressDisplay 5 putStrLn
                , shakeChange = ChangeModtimeAndDigest
                , shakeThreads = 0       -- autodetect the number of available cores
-               , shakeVersion = "50"    -- version of the build rules, bump to trigger full re-build
+               , shakeVersion = "51"    -- version of the build rules, bump to trigger full re-build
                }
 
   shakeArgsWith shopts [configOption] $ \opts targets -> pure $ Just $ withTargets targets $ do
@@ -67,6 +67,7 @@ main = do
     getPackageSet        <- addPackageSetOracle getPackageSetSpec
     getAvailablePackages <- addAvailablePackagesOracle getPackageSetSpec
     getFlags             <- addFlagAssignmentOracle getPackageSetSpec
+    isTestEnabled        <- addEnableTestsOracle getPackageSetSpec
     isForcedExecutable   <- addForcedExecutableOracle getPackageSetSpec
     getCompiler          <- addCompilerOracle getPackageSetSpec
 
@@ -164,6 +165,7 @@ main = do
       let isExe = unPackageName n == unBuildName bn
           pkgDir = takeDirectory out
       fa <- getFlags n
+      runTests <- isTestEnabled n
       (_, cabalFile) <- getCabal pkgid
       cabal <- parseCabalFile pkgid cabalFile
       -- Warn if Hackage has deprecated the version we generate a build for,
@@ -184,9 +186,9 @@ main = do
       available <- getAvailablePackages
       cid <- getCompiler
       let lookupPackageSet d = depPkgName d `Set.member` available || depPkgName d `Map.member` localLibraries cabal
-      case finalizePD fa (ComponentRequestedSpec False False) lookupPackageSet (Platform X86_64 Linux) (unknownCompilerInfo cid NoAbiTag) [] cabal of
+      case finalizePD fa (ComponentRequestedSpec runTests False) lookupPackageSet (Platform X86_64 Linux) (unknownCompilerInfo cid NoAbiTag) [] cabal of
         Left missing -> fail ("missing dependencies in package set: " ++ intercalate ", " (prettyShow <$> missing))
-        Right (desc,_) -> traced "cabal2spec" (createSpecFile out desc isExe False fa Nothing)
+        Right (desc,_) -> traced "cabal2spec" (createSpecFile out desc isExe runTests fa Nothing)
       Stdout year' <- command [Traced "find-copyright-year"] "sed" ["-r", "-n", "-e", "s/.* [0-9][0-9]:[0-9][0-9]:[0-9][0-9] UTC ([0-9]+) - .*/\\1/p", out -<.> "changes"]
       year <- case lines year' of
                 []  -> fail ("impossible year value " ++ show year' ++ " returned")

@@ -39,6 +39,7 @@ data PackageSetSpec = PackageSetSpec
   , targetPackages        :: ConstraintSet                  -- ^ The packages the package set is resolved for.
   , allowNewer            :: Map PackageName PackageNameSet -- ^ Version bounds we ignore when resolving the package set.
   , flags                 :: Map PackageName FlagAssignment -- ^ The flags we configure for packages.
+  , enableTests           :: PackageNameSet                 -- ^ Packages whose test suites we build and run.
   , forcedExecutables     :: PackageNameSet                 -- ^ Packages we build as executables even though they have a library.
   , pkgConfigDependencies :: Set NixpkgsAttribute           -- ^ System libraries that packages look up via pkg-config.
   }
@@ -65,6 +66,7 @@ readPackageSetSpec path = do
   allowNewer            <- makeMap (context "allow-newer") =<<
                              traverse (\(pn, deps) -> (,) pn <$> makeSet (context ("allow-newer of " <> unPackageName pn)) deps) rawAllowNewer
   flags                 <- makeMap (context "flags") rawFlags
+  enableTests           <- makeSet (context "enable-tests") rawEnableTests
   forcedExecutables     <- makeSet (context "forced-executables") rawForcedExecutables
   pkgConfigDependencies <- makeSet (context "pkg-config-dependencies") rawPkgConfigDependencies
   let unversioned = [ "package identifiers without a version in " <> context section <> ": " <> List.intercalate ", " names
@@ -155,6 +157,7 @@ data PackageSetSpecRaw = PackageSetSpecRaw
   , rawPackageSet            :: [PackageIdentifier]              -- ^ @package-set@
   , rawAllowNewer            :: [(PackageName, [PackageName])]   -- ^ @allow-newer@
   , rawFlags                 :: [(PackageName, FlagAssignment)]  -- ^ @flags@
+  , rawEnableTests           :: [PackageName]                    -- ^ @enable-tests@
   , rawForcedExecutables     :: [PackageName]                    -- ^ @forced-executables@
   , rawPkgConfigDependencies :: [NixpkgsAttribute]               -- ^ @pkg-config-dependencies@
   }
@@ -165,7 +168,7 @@ data PackageSetSpecRaw = PackageSetSpecRaw
 
 fieldNames :: [Key]
 fieldNames = [ "maintainer", "compiler", "core-packages", "target-packages", "package-set"
-             , "allow-newer", "flags", "forced-executables", "pkg-config-dependencies" ]
+             , "allow-newer", "flags", "enable-tests", "forced-executables", "pkg-config-dependencies" ]
 
 -- | All fields are required, and unknown fields are an error, because their
 -- contents would be ignored otherwise.
@@ -183,6 +186,7 @@ instance FromJSON PackageSetSpecRaw where
       <*> (o .: "package-set" >>= traverse (parseText "PackageIdentifier"))
       <*> (o .: "allow-newer" >>= traverse (singleEntry (traverse (parseText "PackageName"))))
       <*> (o .: "flags" >>= traverse (singleEntry (parseText "FlagAssignment")))
+      <*> (o .: "enable-tests" >>= traverse (parseText "PackageName"))
       <*> (o .: "forced-executables" >>= traverse (parseText "PackageName"))
       <*> o .: "pkg-config-dependencies"
 

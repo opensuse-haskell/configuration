@@ -14,7 +14,7 @@ module Oracle.PackageSetSpec
   ( PackageSetSpec(..), readPackageSetSpec
   , addPackageSetSpecOracle
   , addPackageSetOracle, addAvailablePackagesOracle
-  , addFlagAssignmentOracle, addForcedExecutableOracle, addCompilerOracle
+  , addFlagAssignmentOracle, addEnableTestsOracle, addForcedExecutableOracle, addCompilerOracle
   , getMaintainer
   ) where
 
@@ -96,6 +96,22 @@ addFlagAssignmentOracle :: Action PackageSetSpec -> Rules (PackageName -> Action
 addFlagAssignmentOracle getSpec = do
   getFlags <- addOracle $ \(FlagsFor pn) -> Map.findWithDefault mempty pn . flags <$> getSpec
   pure (getFlags . FlagsFor)
+
+-- | Key for the oracle that tracks whether we build and run the test suites
+-- of a package.
+newtype EnableTestsFor = EnableTestsFor PackageName
+  deriving (Show, Eq, Hashable, Binary, NFData)
+
+type instance RuleResult EnableTestsFor = Bool
+
+-- | Register an oracle that tells whether a package is listed in the
+-- @enable-tests@ section of our configuration. Rules that query it are
+-- re-built when a package is added to or removed from that list.
+
+addEnableTestsOracle :: Action PackageSetSpec -> Rules (PackageName -> Action Bool)
+addEnableTestsOracle getSpec = do
+  enableTestsFor <- addOracle $ \(EnableTestsFor pn) -> Set.member pn . enableTests <$> getSpec
+  pure (enableTestsFor . EnableTestsFor)
 
 -- | Key for the oracle that tracks whether a package is forced to be packaged
 -- as an executable, even though it has a library.
