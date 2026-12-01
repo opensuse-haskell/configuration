@@ -54,7 +54,7 @@ else
     what="failed to update package set configuration"
 fi
 if [ -z "${success:-}" ]; then
-    git checkout -- conf/
+    git checkout -- conf/ || echo >&2 "*** $0: failed to revert the changes in conf/"
     parallel 'if [ -d {}/.osc ]; then cd {} && osc --quiet revert * && osc --quiet clean *; fi' ::: _build/* || echo >&2 "*** $0: failed to clean up the osc checkouts"
     error_exit "${what:-something went really wrong}"
 fi
