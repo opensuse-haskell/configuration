@@ -478,7 +478,6 @@ package-set:
 allow-newer:
   - botan-bindings: [base]
   - botan-low: [base]
-  - cabal-install: [open-browser]
   - cairo: [Cabal]
   - cborg: [base, containers]
   - feed: [base, base-compat, time]
@@ -553,8 +552,6 @@ flags:
   - botan-bindings: +pkg-config
   - brick: -demos
   - c2hs: +base3 -regression
-  - cabal-install: -git-rev -lukko +native-dns
-  - cabal-install-solver: -debug-expensive-assertions -debug-tracetree
   - cairo: +cairo_pdf +cairo_ps +cairo_svg
   - cassava-megaparsec: -dev
   - cborg: +optimize-gmp
@@ -582,7 +579,6 @@ flags:
   - fgl: +containers042
   - glib: +closure_signals
   - gtk2hs-buildtools: +closuresignals
-  - hackage-security: +cabal-syntax
   - hashtables: -bounds-checking -debug -detailed-profiling -portable -sse42 +unsafe-tricks
   - hledger: -debug
   - hledger-lib: -debug
