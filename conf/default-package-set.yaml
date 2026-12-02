@@ -74,6 +74,7 @@ target-packages:
   - pandoc-lua-engine >=0.5.4.3
   - pandoc-server >=0.1.4.3
   - ShellCheck >=0.11.0
+  - texmath >=0.13.3.5
   - xmobar >=0.51.1
   - xmonad >=0.18.1
   - xmonad-contrib >=0.18.2
