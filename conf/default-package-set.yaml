@@ -59,7 +59,6 @@ core-packages:
 
 target-packages:
   - alex >=3.5.4.2
-  - cabal-install >=3.16.0.0
   - cabal2spec >=2.9.0
   - citeproc >=0.14.2
   - git-annex >=10.20261113
@@ -92,7 +91,6 @@ package-set:
   - asn1-types-0.3.4
   - assoc-1.1.1
   - async-2.2.6
-  - atomic-counter-0.1.2.4
   - attoparsec-0.14.4
   - attoparsec-aeson-2.2.2.0
   - authenticate-oauth-1.7
@@ -124,8 +122,6 @@ package-set:
   - byteorder-1.0.4
   - c2hs-0.28.8
   - cabal-doctest-1.0.13
-  - cabal-install-3.16.0.0
-  - cabal-install-solver-3.16.0.0
   - cabal2spec-2.9.0
   - cairo-0.13.12.0
   - call-stack-0.4.0
@@ -157,7 +153,6 @@ package-set:
   - crypto-token-0.2.2
   - cryptohash-md5-0.11.101.0
   - cryptohash-sha1-0.11.101.0
-  - cryptohash-sha256-0.11.102.1
   - crypton-2.2.7
   - crypton-asn1-encoding-0.11.0
   - crypton-asn1-parse-0.10.0
@@ -182,7 +177,6 @@ package-set:
   - Decimal-0.5.2
   - Diff-2.0.1
   - digest-0.0.2.1
-  - directory-ospath-streaming-0.3
   - disk-free-space-0.1.0.1
   - distributive-0.6.3
   - djot-0.1.4.3
@@ -191,8 +185,6 @@ package-set:
   - doctemplates-0.11.1
   - easy-file-0.2.6
   - ech-config-0.0.2
-  - echo-0.1.4
-  - ed25519-0.0.5.0
   - edit-distance-0.2.2.1
   - email-validate-2.3.2.21
   - emojis-0.1.6
@@ -218,7 +210,6 @@ package-set:
   - Glob-0.10.2
   - gridtables-0.1.1.1
   - gtk2hs-buildtools-0.13.12.0
-  - hackage-security-0.6.4.0
   - half-0.3.3
   - happy-2.2
   - happy-lib-2.2
@@ -251,7 +242,6 @@ package-set:
   - hslua-repl-0.1.2
   - hslua-typing-0.2.0
   - html-1.0.1.2
-  - HTTP-4000.5.0
   - http-api-data-0.7
   - http-client-0.7.19
   - http-client-restricted-0.1.1
@@ -314,7 +304,6 @@ package-set:
   - old-time-1.1.1.0
   - OneTuple-0.4.3
   - Only-0.1
-  - open-browser-0.5.1.0
   - optparse-applicative-0.19.0.0
   - ordered-containers-0.2.5
   - pandoc-3.14
@@ -351,7 +340,6 @@ package-set:
   - regex-tdfa-1.3.2.7
   - replace-megaparsec-1.5.0.1
   - req-3.13.4
-  - resolv-0.2.0.3
   - resource-pool-0.5.1.0
   - resourcet-1.3.0
   - retry-0.9.3.1
@@ -398,7 +386,6 @@ package-set:
   - tabular-0.2.2.8
   - tagged-0.8.11
   - tagsoup-0.14.8
-  - tar-0.7.2.0
   - tasty-1.5.5
   - tasty-hunit-0.10.2
   - tasty-quickcheck-0.11.1
