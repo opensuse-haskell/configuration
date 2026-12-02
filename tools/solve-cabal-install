@@ -1,0 +1,144 @@
+#! /usr/bin/env bash
+#
+# Resolve the dependencies of cabal-install against our package set and compare
+# the result with the libraries that the manually maintained cabal-install
+# build bundles.
+#
+# Usage: tools/solve-cabal-install [TARGET]
+#
+# TARGET defaults to "cabal-install", i.e. the latest version on Hackage. Give
+# e.g. "cabal-install-3.18.2.0" to resolve a specific version.
+#
+# The solver may choose any version of a package that is neither a core package
+# nor a member of the package set: such a package has to be bundled. All other
+# packages are pinned to the versions that ghc ships or that the package set
+# contains, except for those listed in $released below, which cabal-install
+# requires in versions that ghc doesn't ship. Those are bundled, too.
+#
+# process is released as well, because cabal-install excludes the version that
+# ghc ships. The spec file patches that bound away, so the build uses the
+# process library of ghc. The version the solver picks for process is reported,
+# but it's never bundled.
+#
+# Exit codes: 0 if the bundle matches the spec, 1 if it differs, 2 if there is
+# no install plan.
+
+set -eu -o pipefail
+
+cd "$(dirname "$0")"/..
+
+target=${1:-cabal-install}
+config=conf/default-package-set.yaml
+
+released="Cabal Cabal-syntax semaphore-compat process"
+overridden="process"
+
+# The flags of cabal-install and of the bundled libraries. These must match
+# the flags in the spec file.
+flags=(
+  "--constraint=any.cabal-install -git-rev -legacy-comparison +native-dns"
+  "--constraint=any.hackage-security +cabal-syntax"
+)
+
+# Print the package identifiers of a section of the configuration file as
+# "name version" lines.
+section()
+{
+    sed -n -e "/^$1:/,/^[a-z]/s/^  - \(.*\)-\([0-9][0-9.]*\)$/\1 \2/p" "$config"
+}
+
+compiler=$(sed -n -e 's/^compiler: *//p' "$config")
+compiler_version=${compiler#ghc-}
+pkgset=ghc-$(echo "$compiler_version" | cut -d. -f1-2).x
+specdir=_build/$pkgset/cabal-install
+test -d "$specdir" || { echo >&2 "*** $0: $specdir does not exist"; exit 2; }
+
+ghc=$(nix-build --no-out-link "<nixpkgs>" -A "haskell.compiler.ghc${compiler_version//./}")/bin/ghc
+
+declare -A core set bundled
+while read -r n v; do core[$n]=$v; done < <(section core-packages)
+while read -r n v; do set[$n]=$v; done < <(section package-set)
+packaged=
+for t in "$specdir"/*.tar.gz; do
+    pid=$(basename "$t" .tar.gz)
+    if [ "${pid%-*}" = cabal-install ]; then
+        packaged=${pid##*-}
+    else
+        bundled[${pid%-*}]=${pid##*-}
+    fi
+done
+
+constraints=()
+for n in "${!core[@]}"; do
+    case " $released " in *" $n "*) continue ;; esac
+    constraints+=("--constraint=any.$n==${core[$n]}")
+done
+for n in "${!set[@]}"; do
+    constraints+=("--constraint=any.$n==${set[$n]}")
+done
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+# Run the solver from an empty directory, so that no cabal.project gets in the
+# way.
+if ! (cd "$tmp" && cabal --store=/var/empty install --ignore-project --lib --dry-run \
+          --with-compiler="$ghc" --minimize-conflict-set \
+          "${constraints[@]}" "${flags[@]}" -- "$target") >"$tmp/plan" 2>&1; then
+    cat >&2 "$tmp/plan"
+    echo >&2
+    echo >&2 "*** $0: no install plan for $target"
+    exit 2
+fi
+
+declare -A plan
+while read -r pid; do
+    plan[${pid%-*}]=${pid##*-}
+done < <(sed -n -e 's/^ - \([^ ]*\) (.*/\1/p' "$tmp/plan" | sort -u)
+
+differs=
+echo "Install plan for $target (cabal-install-${plan[cabal-install]}):"
+echo
+if [ "${plan[cabal-install]}" != "$packaged" ]; then
+    echo "cabal-install: update $packaged -> ${plan[cabal-install]}"
+    echo
+    differs=1
+fi
+echo "Bundled libraries:"
+for n in $(printf '%s\n' "${!plan[@]}" "${!bundled[@]}" | sort -fu); do
+    test "$n" != cabal-install || continue
+    case " $overridden " in *" $n "*) continue ;; esac
+    want=${plan[$n]:-}
+    have=${bundled[$n]:-}
+    if [ -n "$want" ] && [ -n "${core[$n]:-}" -a "$want" = "${core[$n]:-}" -o -n "${set[$n]:-}" ]; then
+        if [ -n "$have" ]; then
+            echo "  $n: bundled $have, but the plan uses the ${core[$n]:+core}${set[$n]:+package set} version $want"
+            differs=1
+        fi
+        continue
+    fi
+    if [ -z "$want" ]; then
+        echo "  $n-$have: no longer needed"
+        differs=1
+    elif [ -z "$have" ]; then
+        echo "  $n-$want: missing from the bundle"
+        differs=1
+    elif [ "$want" != "$have" ]; then
+        echo "  $n: update $have -> $want"
+        differs=1
+    else
+        echo "  $n-$have"
+    fi
+done
+for n in $overridden; do
+    if [ -n "${plan[$n]:-}" ] && [ "${plan[$n]}" != "${core[$n]}" ]; then
+        echo
+        echo "The solver picks $n-${plan[$n]}; the spec uses $n-${core[$n]} from ghc."
+    fi
+done
+
+if [ -n "$differs" ]; then
+    echo
+    echo "The bundle in $specdir differs from the install plan."
+    exit 1
+fi
