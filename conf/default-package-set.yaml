@@ -57,8 +57,6 @@ core-packages:
   # This package is a part of ghc-compiler.
   - hsc2hs-0.68.10
 
-# TODO: hlint
-#       postgresql-simple   (needed by emu-incident-report)
 target-packages:
   - alex >=3.5.4.2
   - cabal-install >=3.16.0.0
