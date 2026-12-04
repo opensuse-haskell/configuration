@@ -489,7 +489,6 @@ allow-newer:
   - pango: [containers, glib, Cabal]
   - persistent: [template-haskell]
   - serialise: [base, containers, time]
-  - ShellCheck: [QuickCheck, Diff]
   - wizards: [containers]
   - xmobar: [base]
 
@@ -632,6 +631,7 @@ flags:
   - serialise: +newtime15
   - SHA: -exe
   - shakespeare: -test_coffee -test_export -test_roy
+  - ShellCheck: -dev-mode
   - simple-sendfile: +allow-bsd -fallback
   - skein: -big-endian -force-endianness -reference
   - skylighting-core: -executable
