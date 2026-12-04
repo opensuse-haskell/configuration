@@ -15,11 +15,6 @@
 # contains, except for those listed in $released below, which cabal-install
 # requires in versions that ghc doesn't ship. Those are bundled, too.
 #
-# process is released as well, because cabal-install excludes the version that
-# ghc ships. The spec file patches that bound away, so the build uses the
-# process library of ghc. The version the solver picks for process is reported,
-# but it's never bundled.
-#
 # Exit codes: 0 if the bundle matches the spec, 1 if it differs, 2 if there is
 # no install plan.
 
@@ -30,8 +25,7 @@ cd "$(dirname "$0")"/..
 target=${1:-cabal-install}
 config=conf/default-package-set.yaml
 
-released="Cabal Cabal-syntax semaphore-compat process"
-overridden="process"
+released="Cabal Cabal-syntax semaphore-compat"
 
 # The flags of cabal-install and of the bundled libraries. These must match
 # the flags in the spec file.
@@ -107,7 +101,6 @@ fi
 echo "Bundled libraries:"
 for n in $(printf '%s\n' "${!plan[@]}" "${!bundled[@]}" | sort -fu); do
     test "$n" != cabal-install || continue
-    case " $overridden " in *" $n "*) continue ;; esac
     want=${plan[$n]:-}
     have=${bundled[$n]:-}
     if [ -n "$want" ] && [ -n "${core[$n]:-}" -a "$want" = "${core[$n]:-}" -o -n "${set[$n]:-}" ]; then
@@ -128,12 +121,6 @@ for n in $(printf '%s\n' "${!plan[@]}" "${!bundled[@]}" | sort -fu); do
         differs=1
     else
         echo "  $n-$have"
-    fi
-done
-for n in $overridden; do
-    if [ -n "${plan[$n]:-}" ] && [ "${plan[$n]}" != "${core[$n]}" ]; then
-        echo
-        echo "The solver picks $n-${plan[$n]}; the spec uses $n-${core[$n]} from ghc."
     fi
 done
 

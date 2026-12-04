@@ -40,7 +40,7 @@ a newer `Cabal` library than ghc ships. Therefore, `cabal-install` is not part
 of the generated package set. Its build bundles the libraries it needs:
 
 - the libraries that ghc ships in versions too old for `cabal-install`
-  (`Cabal`, `Cabal-syntax`, `semaphore-compat`), and every library that has to
+  (`Cabal`, `Cabal-syntax`), and every library that has to
   be built against them (e.g. `cabal-install-solver`, `hackage-security`,
   `hooks-exe`), and
 - every library that nothing but `cabal-install` uses (e.g. `HTTP`, `tar`,
@@ -69,13 +69,6 @@ definitions, the `%global bundled` list (which is in build order), the
 and the `BuildRequires` of the dependencies that come from the package set.
 Bundled packages that have a Hackage revision need their revised `.cabal` file
 as an additional source. Then build the package with `osc build`.
-
-Cabal and `cabal-install` 3.18.x exclude `process-1.6.26.1`, the version ghc
-9.14.1 ships, because it segfaults on macOS
-(https://github.com/haskell/cabal/issues/11465). The spec patches that bound
-away with `cabal-tweak-dep-ver`. `tools/solve-cabal-install` therefore lets
-the solver choose any `process` version, but it doesn't consider `process` a
-bundled library.
 
 The flags in `tools/solve-cabal-install` must match the flags in the spec
 file. The old configuration of the generated `cabal-install` build, i.e. the
