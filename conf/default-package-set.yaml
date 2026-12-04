@@ -564,8 +564,8 @@ flags:
   - contravariant: +statevar
   - crypto-api: -all_cpolys
   - cryptohash-sha256: -exe +use-cbits
-  - crypton: -check_alignment +integer-gmp -old_toolchain_inliner +support_aesni +support_deepseq +support_pclmuldq +support_s2n_bignum -support_sse +use_target_attributes
   - crypton-socks: -example +network-3-0-0-0
+  - crypton: -check_alignment +integer-gmp -old_toolchain_inliner +support_aesni +support_deepseq +support_pclmuldq +support_s2n_bignum -support_sse +use_target_attributes
   - DAV: -mtl-compat
   - digest: -have_arm64_crc32c +have_builtin_prefetch -have_mm_prefetch -have_sse42 -have_strong_getauxval -have_weak_getauxval +pkg-config
   - directory-ospath-streaming: +os-string
@@ -580,17 +580,17 @@ flags:
   - glib: +closure_signals
   - gtk2hs-buildtools: +closuresignals
   - hashtables: -bounds-checking -debug -detailed-profiling -portable -sse42 +unsafe-tricks
-  - hledger: -debug
   - hledger-lib: -debug
   - hledger-ui: -debug
-  - hslua: -executable
+  - hledger: -debug
   - hslua-cli: -executable
   - hslua-repl: -executable
-  - HTTP: -conduit10 -warn-as-error -warp-tests
+  - hslua: -executable
   - http-api-data: -use-text-show
   - http-client: +network-uri
   - http-conduit: +aeson
   - http2: -devel -h2spec
+  - HTTP: -conduit10 -warn-as-error -warp-tests
   - indexed-traversable: +base-ge-4-18
   - integer-logarithms: -check-bounds +integer-gmp
   - JuicyPixels: -mmap
@@ -610,14 +610,14 @@ flags:
   - network: -devel
   - OneTuple: +base-ge-4-15 +base-ge-4-16
   - optparse-applicative: +process
-  - pandoc: +embed_data_files +http
   - pandoc-lua-engine: +repl
+  - pandoc: +embed_data_files +http
   - pango: +new-exception
   - parsec-numbers: -parsec1
   - parser-combinators: -dev
   - pretty-simple: -buildexample +buildexe
-  - prettyprinter: -buildreadme +text
   - prettyprinter-ansi-terminal: +text
+  - prettyprinter: -buildreadme +text
   - QuickCheck: -old-random +templatehaskell
   - reflection: -slow +template-haskell
   - regex-posix: -_regex-posix-clib
@@ -653,15 +653,15 @@ flags:
   - unicode-transforms: -bench-show -dev -has-icu -has-llvm -use-gauge
   - unordered-containers: -debug
   - vault: +useghc
-  - vector: +boundschecks -internalchecks -unsafechecks -wall
   - vector-algorithms: +bench +boundschecks -internalchecks -llvm -unsafechecks
+  - vector: +boundschecks -internalchecks -unsafechecks -wall
   - vty-crossplatform: -demos
   - wai-app-static: -print
   - wai-extra: -build-example
   - warp: +allow-sendfilefd +include-warp-version -network-bytestring -warp-debug +x509
   - X11: -pedantic
-  - xmonad: -pedantic
   - xmonad-contrib: -pedantic -use_xft
+  - xmonad: -pedantic
   - xxhash-ffi: +pkg-config
   - yesod-form: +network-uri
   - zip-archive: -executable
