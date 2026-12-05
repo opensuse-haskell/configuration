@@ -162,7 +162,7 @@ package-set:
   - crypton-connection-0.4.6
   - crypton-pem-0.3.0
   - crypton-socks-0.6.2
-  - crypton-x509-1.11.0
+  - crypton-x509-1.11.1
   - crypton-x509-store-1.10.2
   - crypton-x509-system-1.10.2
   - crypton-x509-validation-1.11.0
@@ -366,8 +366,8 @@ package-set:
   - simple-sendfile-0.2.34
   - singleton-bool-0.1.8
   - skein-1.0.9.4
-  - skylighting-0.15.0.1
-  - skylighting-core-0.15.0.1
+  - skylighting-0.15.1
+  - skylighting-core-0.15.1
   - skylighting-format-ansi-0.1
   - skylighting-format-blaze-html-0.1.2.2
   - skylighting-format-context-0.1.0.2
