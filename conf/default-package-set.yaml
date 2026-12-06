@@ -340,7 +340,7 @@ package-set:
   - regex-posix-0.96.0.2
   - regex-tdfa-1.3.2.7
   - replace-megaparsec-1.5.0.1
-  - req-3.13.4
+  - req-4.0.0
   - resource-pool-0.5.1.0
   - resourcet-1.3.0
   - retry-0.9.3.1
