@@ -61,7 +61,7 @@ target-packages:
   - alex >=3.5.4.2
   - cabal2spec >=2.9.0
   - citeproc >=0.14.2
-  - git-annex >=10.20261113
+  - git-annex >=10.20261208
   - happy >=2.2
   - hledger >=2.0
   - hledger-interest >=2.1.0
@@ -204,7 +204,7 @@ package-set:
   - fsnotify-0.4.4.0
   - generics-sop-0.5.1.4
   - ghc-hs-meta-0.1.5.0
-  - git-annex-10.20261113
+  - git-annex-10.20261208
   - git-lfs-1.2.5
   - githash-0.1.7.0
   - glib-0.13.12.0
