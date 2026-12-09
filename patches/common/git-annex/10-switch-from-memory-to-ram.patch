@@ -10,3 +10,19 @@ Index: git-annex.spec
  BuildRequires:  bash-completion
  BuildRequires:  chrpath
  BuildRequires:  curl
+@@ -75,7 +76,6 @@
+ BuildRequires:  ghc-http-conduit-devel
+ BuildRequires:  ghc-http-types-devel
+ BuildRequires:  ghc-libmagic-devel
+-BuildRequires:  ghc-memory-devel
+ BuildRequires:  ghc-microlens-devel
+ BuildRequires:  ghc-monad-control-devel
+ BuildRequires:  ghc-monad-logger-devel
+@@ -199,7 +199,6 @@
+ BuildRequires:  ghc-http-conduit-prof
+ BuildRequires:  ghc-http-types-prof
+ BuildRequires:  ghc-libmagic-prof
+-BuildRequires:  ghc-memory-prof
+ BuildRequires:  ghc-microlens-prof
+ BuildRequires:  ghc-monad-control-prof
+ BuildRequires:  ghc-monad-logger-prof
