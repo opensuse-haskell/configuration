@@ -144,10 +144,20 @@ main = do
         let pkgid = dropExtension (takeBaseName out)
         PackageIdentifier n v <- parseText "PackageIdentifier" pkgid
         if n == "git-annex"
-           then command_ [FileStdout out] "curl"
-                         [ "-L", "--silent", "--show-error", "--"
-                         , "https://github.com/opensuse-haskell/git-annex/archive/" ++ display v ++".tar.gz"
-                         ]
+           then do
+             -- Download into a temporary file and rename it only after curl
+             -- succeeded. Otherwise, a failed download would leave a broken
+             -- file behind that the existence check above would accept as
+             -- up-to-date on the next run. The "--fail" flag is crucial: it
+             -- turns HTTP errors like the 404 we get when the git tag doesn't
+             -- exist yet into a non-zero exit code.
+             let part = out <.> "part"
+             command_ [] "curl"
+                      [ "-L", "--fail", "--silent", "--show-error", "-o", part, "--"
+                      , "https://github.com/opensuse-haskell/git-annex/archive/" ++ display v ++".tar.gz"
+                      ]
+               `actionOnException` removePathForcibly part
+             liftIO (renameFile part out)
            else copyFile' (cabalDir </> "packages/hackage.haskell.org" </> unPackageName n </> display v </> pkgid <.> "tar.gz") out
 
     buildDir </> "*/*/*.changes" %> \out -> do
