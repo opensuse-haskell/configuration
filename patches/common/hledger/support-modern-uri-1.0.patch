@@ -1,0 +1,12 @@
+Index: hledger.spec
+===================================================================
+--- hledger.spec	(revision 1)
++++ hledger.spec	(working copy)
+@@ -28,6 +28,7 @@
+ URL:            https://hackage.haskell.org/package/%{name}
+ Source0:        https://hackage.haskell.org/package/%{name}-%{version}/%{name}-%{version}.tar.gz
+ Source1:        https://hackage.haskell.org/package/%{name}-%{version}/revision/1.cabal#/%{name}.cabal
++Patch01:        support-modern-uri-1.0.patch
+ BuildRequires:  chrpath
+ BuildRequires:  ghc-Cabal-devel
+ BuildRequires:  ghc-Decimal-devel
