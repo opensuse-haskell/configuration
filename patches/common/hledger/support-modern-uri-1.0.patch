@@ -5,8 +5,16 @@ Index: hledger.spec
 @@ -28,6 +28,7 @@
  URL:            https://hackage.haskell.org/package/%{name}
  Source0:        https://hackage.haskell.org/package/%{name}-%{version}/%{name}-%{version}.tar.gz
- Source1:        https://hackage.haskell.org/package/%{name}-%{version}/revision/1.cabal#/%{name}.cabal
+ Source1:        https://hackage.haskell.org/package/%{name}-%{version}/revision/2.cabal#/%{name}.cabal
 +Patch01:        support-modern-uri-1.0.patch
  BuildRequires:  chrpath
  BuildRequires:  ghc-Cabal-devel
  BuildRequires:  ghc-Decimal-devel
+@@ -171,6 +172,7 @@
+ %prep
+ %autosetup -p1
+ cp -p %{SOURCE1} %{name}.cabal
++cabal-tweak-dep-ver modern-uri '< 1' '< 2'
+ 
+ %build
+ %define cabal_configure_options -f-debug

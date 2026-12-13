@@ -484,6 +484,7 @@ allow-newer:
   - ghc-hs-meta: [base, ghc-boot, ghc, template-haskell]
   - git-lfs: [containers]
   - glib: [containers, Cabal]
+  - hledger: [modern-uri]
   - pango: [containers, glib, Cabal]
   - persistent: [template-haskell]
   - wizards: [containers]
