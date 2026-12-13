@@ -129,7 +129,7 @@ package-set:
   - case-insensitive-1.2.2.0
   - cassava-0.5.4.1
   - cassava-megaparsec-2.1.1
-  - cborg-0.2.10.0
+  - cborg-0.3.0.0
   - cereal-0.5.8.3
   - character-ps-0.1
   - citeproc-0.14.2
@@ -188,7 +188,7 @@ package-set:
   - ech-config-0.0.2
   - edit-distance-0.2.2.1
   - email-validate-2.3.2.21
-  - emojis-0.1.6
+  - emojis-0.1.6.1
   - encoding-0.10.4
   - entropy-0.4.1.11
   - erf-2.0.0.0
@@ -352,7 +352,7 @@ package-set:
   - scientific-0.3.10.0
   - semialign-1.4
   - semigroupoids-6.0.2
-  - serialise-0.2.6.1
+  - serialise-0.3.0.0
   - servant-0.20.3.0
   - servant-client-0.20.3.0
   - servant-client-core-0.20.3.0
@@ -411,7 +411,7 @@ package-set:
   - time-compat-1.9.9
   - time-hourglass-0.3.0
   - time-locale-compat-0.1.1.5
-  - time-manager-0.5.2
+  - time-manager-0.5.3
   - timeit-2.0
   - tls-2.6.5
   - tls-session-manager-0.1.4
