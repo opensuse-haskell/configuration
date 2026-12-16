@@ -488,7 +488,6 @@ allow-newer:
   - glib: [containers, Cabal]
   - hledger: [modern-uri]
   - pango: [containers, glib, Cabal]
-  - persistent: [template-haskell]
   - wizards: [containers]
   - xmobar: [base]
 
