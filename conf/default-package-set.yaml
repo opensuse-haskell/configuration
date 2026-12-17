@@ -66,10 +66,10 @@ target-packages:
   - hledger >=2.0
   - hledger-interest >=2.1.0
   - hledger-ui >=2.0
-  - pandoc >=3.14
-  - pandoc-cli >=3.14
-  - pandoc-lua-engine >=0.5.4.3
-  - pandoc-server >=0.1.4.3
+  - pandoc >=3.15
+  - pandoc-cli >=3.15
+  - pandoc-lua-engine >=0.5.5
+  - pandoc-server >=0.1.5
   - ShellCheck >=0.12.0
   - texmath >=0.13.5
   - xmobar >=0.51.1
@@ -129,7 +129,6 @@ package-set:
   - case-insensitive-1.2.2.0
   - cassava-0.5.4.1
   - cassava-megaparsec-2.1.1
-  - cborg-0.3.0.0
   - cereal-0.5.8.3
   - character-ps-0.1
   - citeproc-0.14.3
@@ -137,9 +136,9 @@ package-set:
   - clock-0.8.4
   - cmdargs-0.10.22
   - colour-2.3.7
-  - commonmark-0.3.2
-  - commonmark-extensions-0.2.8
-  - commonmark-pandoc-0.3.0.2
+  - commonmark-0.4
+  - commonmark-extensions-0.3
+  - commonmark-pandoc-0.3.1
   - comonad-5.0.10
   - concurrent-output-1.10.21
   - conduit-1.3.6.1
@@ -183,7 +182,7 @@ package-set:
   - djot-0.1.4.3
   - dlist-1.0
   - doclayout-0.6.1
-  - doctemplates-0.11.1
+  - doctemplates-0.12
   - easy-file-0.2.6
   - ech-config-0.0.2
   - edit-distance-0.2.2.1
@@ -213,7 +212,6 @@ package-set:
   - Glob-0.10.2
   - gridtables-0.1.1.1
   - gtk2hs-buildtools-0.13.12.0
-  - half-0.3.4
   - happy-2.2
   - happy-lib-2.2
   - hashable-1.5.1.0
@@ -259,11 +257,12 @@ package-set:
   - IfElse-0.85
   - indexed-traversable-0.1.5
   - indexed-traversable-instances-0.1.2.1
+  - insert-ordered-containers-0.4
   - integer-conversion-0.1.1
   - integer-logarithms-1.0.5
   - invariant-0.6.5
   - iproute-1.8.2
-  - ipynb-0.2
+  - ipynb-0.3
   - isocline-1.1.0
   - jira-wiki-markup-1.5.1
   - JuicyPixels-3.3.10
@@ -309,12 +308,12 @@ package-set:
   - open-browser-0.5.1.0
   - optparse-applicative-0.19.0.0
   - ordered-containers-0.2.5
-  - pandoc-3.14
-  - pandoc-cli-3.14
-  - pandoc-lua-engine-0.5.4.3
-  - pandoc-lua-marshal-0.3.3
-  - pandoc-server-0.1.4.3
-  - pandoc-types-1.23.1.2
+  - pandoc-3.15
+  - pandoc-cli-3.15
+  - pandoc-lua-engine-0.5.5
+  - pandoc-lua-marshal-0.4
+  - pandoc-server-0.1.5
+  - pandoc-types-1.24
   - pango-0.13.12.0
   - parallel-3.3.0.0
   - parsec-numbers-0.1.0
@@ -354,7 +353,6 @@ package-set:
   - scientific-0.3.10.0
   - semialign-1.4
   - semigroupoids-6.0.2
-  - serialise-0.3.0.0
   - servant-0.20.3.0
   - servant-client-0.20.3.0
   - servant-client-core-0.20.3.0
@@ -368,8 +366,8 @@ package-set:
   - simple-sendfile-0.2.34
   - singleton-bool-0.1.8
   - skein-1.0.9.4
-  - skylighting-0.15.1
-  - skylighting-core-0.15.1
+  - skylighting-0.16.1.1
+  - skylighting-core-0.16.1.1
   - skylighting-format-ansi-0.1
   - skylighting-format-blaze-html-0.1.3
   - skylighting-format-context-0.1.0.2
@@ -415,8 +413,8 @@ package-set:
   - time-locale-compat-0.1.1.5
   - time-manager-0.5.3
   - timeit-2.0
-  - tls-2.6.5
-  - tls-session-manager-0.1.4
+  - tls-2.7.1
+  - tls-session-manager-0.1.5
   - toml-parser-2.0.2.0
   - torrent-10000.1.3
   - transformers-base-0.4.6.1
