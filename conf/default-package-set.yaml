@@ -490,46 +490,18 @@ allow-newer:
   - xmobar: [base]
 
 flags:
-  # Build the standalone executable.
-  - texmath: +executable -server
+  # TODO: The OsPath feature needs file-io >= 0.2.0.
+  - git-annex: +assistant -benchmark +blake3 +dbus -debuglocks +magicmime -nollmdependencies -OldCrypton -ospath +production -tastytap +torrentparser +xxh3
+
+  # Disable use of -march=native during compilation.
+  - hashable: -arch-native -random-initial-seed
 
   # Enable all extensions except with_datezone. all_extensions would enable
   # datezone regardless of the with_datezone flag, so we list the flags it
   # implies (as of xmobar 0.51.1) explicitly instead.
   - xmobar: +with_alsa +with_dbus +with_inotify +with_mpd +with_mpris +with_nl80211 +with_weather +with_xpm -with_datezone -all_extensions -with_iwlib -with_kraken +with_rtsopts -with_shared +with_threaded +with_uvmeter -with_xrender
 
-  # Use the system sqlite library rather than the bundled one.
-  - persistent-sqlite: +systemlib -build-sanity-exe +full-text-search +have-usleep +json1 +uri-filenames +use-pkgconfig -use-stat3 +use-stat4
-
-  # Make sure we're building with all features enabled.
-  # TODO: The OsPath feature needs file-io >= 0.2.0.
-  - git-annex: +assistant -benchmark +blake3 +dbus -debuglocks +magicmime -nollmdependencies -OldCrypton -ospath +production -tastytap +torrentparser +xxh3
-
-  # Prefer the system's library over the bundled one.
-  - libyaml: +system-libyaml -no-unicode
-
-  # Don't install example files.
-  - yaml: +no-examples +no-exe
-
-  # The command-line utility pulls in other dependencies.
   - aeson-pretty: +lib-only
-
-  # Build the standalone executables for these packages.
-  - skylighting: +executable
-
-  - citeproc: +executable +icu
-
-  # Enable LUA support.
-  - pandoc-cli: +lua +server -nightly +repl
-
-  # Disable use of -march=native during compilation.
-  - hashable: -arch-native -random-initial-seed
-
-  # Don't build and install the 'example' binary.
-  - open-browser: -example
-
-  # Flags below are set to their upstream default values so that changes in
-  # those defaults are noticed.
   - aeson: +ordered-keymap
   - alsa-core: +pkgconfig
   - alsa-mixer: -cross
@@ -553,6 +525,7 @@ flags:
   - cassava-megaparsec: -dev
   - cborg: +optimize-gmp
   - cereal: -bytestring-builder
+  - citeproc: +executable +icu
   - clientsession: -test
   - clock: -llvm
   - cmdargs: +quotation -testprog
@@ -574,6 +547,7 @@ flags:
   - encoding: -generate-encodings
   - entropy: -donotgetentropy
   - fgl: +containers042
+  - flatparse: -dump -llvm
   - glib: +closure_signals
   - gtk2hs-buildtools: +closuresignals
   - hashtables: -bounds-checking -debug -detailed-profiling -portable -sse42 +unsafe-tricks
@@ -594,6 +568,7 @@ flags:
   - language-c: +iecfpextension +usebytestrings
   - lens: -benchmark-uniplate -dump-splices +inlining -j +test-hunit +test-properties +test-templates +trustworthy
   - libmagic: +pkgconfig
+  - libyaml: +system-libyaml -no-unicode
   - lpeg: -rely-on-shared-lpeg-library
   - lua: +allow-unsafe-gc -apicheck -cross-compile +export-dynamic -lua_32bits +pkg-config +system-lua
   - math-functions: +system-erf +system-expm1
@@ -606,12 +581,15 @@ flags:
   - netlink: -generators
   - network: -devel
   - OneTuple: +base-ge-4-15 +base-ge-4-16
+  - open-browser: -example
   - optparse-applicative: +process
+  - pandoc-cli: +lua +server -nightly +repl
   - pandoc-lua-engine: +repl
   - pandoc: +embed_data_files +http
   - pango: +new-exception
   - parsec-numbers: -parsec1
   - parser-combinators: -dev
+  - persistent-sqlite: +systemlib -build-sanity-exe +full-text-search +have-usleep +json1 +uri-filenames +use-pkgconfig -use-stat3 +use-stat4
   - pretty-simple: -buildexample +buildexe
   - prettyprinter-ansi-terminal: +text
   - prettyprinter: -buildreadme +text
@@ -632,12 +610,14 @@ flags:
   - simple-sendfile: +allow-bsd -fallback
   - skein: -big-endian -force-endianness -reference
   - skylighting-core: -executable
+  - skylighting: +executable
   - some: +newtype-unsafe
   - splitmix: -optimised-mixer
   - streaming-commons: -use-bytestring-builder
   - string-interpolate: -bytestring-builder -extended-benchmarks -text-builder
   - tagged: +deepseq +template-haskell
   - tasty: +terminal-size +unix
+  - texmath: +executable -server
   - text-icu: +homebrew
   - text-short: -asserts
   - time-locale-compat: -old-locale
@@ -660,6 +640,7 @@ flags:
   - xmonad-contrib: -pedantic -use_xft
   - xmonad: -pedantic
   - xxhash-ffi: +pkg-config
+  - yaml: +no-examples +no-exe
   - yesod-form: +network-uri
   - zip-archive: -executable
   - zlib: -bundled-c-zlib +non-blocking-ffi +pkg-config
