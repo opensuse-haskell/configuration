@@ -546,6 +546,7 @@ flags:
   - ed25519: +no-donna +test-doctests +test-hlint +test-properties
   - encoding: -generate-encodings
   - entropy: -donotgetentropy
+  - fast-xml: -check-bounds
   - fgl: +containers042
   - flatparse: -dump -llvm
   - glib: +closure_signals
