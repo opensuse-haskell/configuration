@@ -38,7 +38,7 @@ test -n "$ts" || error_exit failed to determine the Hackage timestamp
 
 if cabal -v0 v2-run cabal2obs -- --no-progress --lint update; then
     if cabal -v0 v2-run cabal2obs -- --no-progress --lint; then
-        if git diff --quiet -- conf/ || git commit -m "Updated package set with Hackage state $ts." -- conf/; then
+        if git diff --quiet -- conf/ || git commit --quiet -m "Updated package set with Hackage state $ts." -- conf/; then
             if parallel 'if [ -d {}/.osc ]; then cd {} && ../../tools/commit >/dev/null; fi' ::: _build/*; then
                 success=true
             else
