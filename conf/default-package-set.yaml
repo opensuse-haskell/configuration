@@ -63,9 +63,9 @@ target-packages:
   - citeproc >=0.14.3
   - git-annex >=10.20261221
   - happy >=2.2
-  - hledger >=2.0.2
+  - hledger >=2.0.3
   - hledger-interest >=2.1.0
-  - hledger-ui >=2.0.2
+  - hledger-ui >=2.0.3
   - pandoc >=3.15
   - pandoc-cli >=3.15
   - pandoc-lua-engine >=0.5.5
@@ -172,7 +172,7 @@ package-set:
   - data-default-class-0.2.0.0
   - data-fix-0.3.4
   - DAV-1.3.4
-  - dbus-1.4.3
+  - dbus-1.4.4
   - dec-0.0.6
   - Decimal-0.5.2
   - Diff-2.0.1
@@ -194,7 +194,7 @@ package-set:
   - extensible-exceptions-0.1.1.4
   - extra-1.8.1
   - fast-logger-3.2.9
-  - fast-xml-0.2.0.3
+  - fast-xml-0.2.0.4
   - fdo-notify-0.3.1
   - feed-1.3.2.1
   - fgl-5.8.3.1
@@ -219,10 +219,10 @@ package-set:
   - haskell-lexer-1.2.1
   - hinotify-0.4.2
   - hjsmin-0.2.1
-  - hledger-2.0.2
+  - hledger-2.0.3
   - hledger-interest-2.1.0
-  - hledger-lib-2.0.2
-  - hledger-ui-2.0.2
+  - hledger-lib-2.0.3
+  - hledger-ui-2.0.3
   - hourglass-0.2.12
   - hpke-0.4.0
   - hslua-2.5.0
@@ -287,7 +287,7 @@ package-set:
   - microlens-th-0.4.3.18
   - mime-types-0.1.2.2
   - mmorph-1.2.2
-  - modern-uri-1.0.0.0
+  - modern-uri-1.0.0.1
   - monad-control-1.0.3.1
   - monad-logger-0.3.42
   - monad-loops-0.4.3
@@ -413,7 +413,7 @@ package-set:
   - time-locale-compat-0.1.1.5
   - time-manager-0.5.4
   - timeit-2.0
-  - tls-2.7.2
+  - tls-2.7.3
   - tls-session-manager-0.1.5
   - toml-parser-2.0.2.0
   - torrent-10000.1.3
@@ -449,8 +449,8 @@ package-set:
   - wai-cors-0.2.7
   - wai-extra-3.1.18
   - wai-logger-2.5.1
-  - warp-3.4.22
-  - warp-tls-3.4.20
+  - warp-3.4.23
+  - warp-tls-3.4.21
   - witherable-0.5
   - wizards-1.0.3
   - word-wrap-0.5
