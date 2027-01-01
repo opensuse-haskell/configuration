@@ -95,7 +95,7 @@ package-set:
   - attoparsec-aeson-2.2.2.0
   - authenticate-oauth-1.7
   - auto-update-0.2.8
-  - aws-0.25.3
+  - aws-0.25.4
   - base-compat-0.15.0
   - base-orphans-0.9.4
   - base-unicode-symbols-0.2.4.2
